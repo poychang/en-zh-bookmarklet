@@ -5,8 +5,8 @@
   "main": "index.js",
   "scripts": {
     "build": "npm run minify && npm run userscript",
-    "minify": "./node_modules/.bin/uglifyjs --compress --mangle -o dist/bookmarklet.min.js src/bookmarklet.js",
-    "userscript": "cat.exe src/bookmarklet.user.BEGIN.js src/bookmarklet.js src/bookmarklet.user.END.js > dist/bookmarklet.user.js"
+    "minify": "npx uglify-js --compress --mangle -o dist/bookmarklet.min.js src/bookmarklet.js",
+    "userscript": "node -e \"const fs=require('fs'); fs.writeFileSync('dist/bookmarklet.user.js', ['src/bookmarklet.user.BEGIN.js', 'src/bookmarklet.js', 'src/bookmarklet.user.END.js'].map((file) => fs.readFileSync(file, 'utf8')).join(''));\""
   },
   "repository": {
     "type": "git",

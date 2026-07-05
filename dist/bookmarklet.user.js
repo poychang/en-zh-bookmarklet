@@ -103,6 +103,14 @@
         void(location.href = ln.replace(/cn\.vuejs\.org/i, 'vuejs.org'));
     }
 
+    if (hn == 'docs.openclaw.ai') {
+        if (pn.search(/^\/zh-TW(\/|$)/i) >= 0) {
+            void(location.pathname = pn.replace(/^\/zh-TW(?=\/|$)/i, '') || '/');
+        } else {
+            void(location.pathname = '/zh-TW' + (pn == '/' ? '' : pn));
+        }
+    }
+
     if (hn.indexOf('google.com') >= 0) {
         // https://developers.google.com/web/fundamentals/?hl=en-us
         idx = location.search.indexOf('hl=');
